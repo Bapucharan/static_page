@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Applicants</title>
+    <meta name="description" content="A streamlined applicant tracking system for smarter hiring.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <link rel="stylesheet" href="css/app.css">
+  </head>
+
+  <body data-page="job-applicants">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-nav">
+      <div class="container site-nav__inner">
+        <nav aria-label="Primary navigation">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="brand__name">Talent<span>AI</span></span>
+            <span class="brand__product">ATS</span>
+          </a>
+
+          <!-- Filled by js/common.js depending on the logged-in user -->
+          <div class="site-nav__links"></div>
+        </nav>
+      </div>
+    </header>
+
+    <div id="main-content" class="container site-content">
+      <main class="applicants-page">
+        <a class="back-link" href="job-manage.html">
+          <span aria-hidden="true">←</span> All postings
+        </a>
+
+        <header class="applicants-page__header">
+          <div>
+            <p class="page-eyebrow">Candidate pipeline</p>
+            <h1 id="job-title"></h1>
+            <p>Applicants ranked by AI match score.</p>
+          </div>
+
+          <a class="text-link" id="job-link" href="#">
+            View job posting <span aria-hidden="true">↗</span>
+          </a>
+        </header>
+
+        <section class="filter-panel" aria-label="Filter applicants">
+          <form class="applicant-filters">
+            <div class="applicant-filters__main">
+              <label class="sr-only" for="applicant-search">Search applicants</label>
+              <input
+                id="applicant-search"
+                type="search"
+                name="q"
+                placeholder="Search by name or email"
+                autocomplete="off"
+              >
+
+              <label class="sr-only" for="applicant-skills">Required skills</label>
+              <input
+                id="applicant-skills"
+                type="text"
+                name="skills"
+                placeholder="Required skills, e.g. Python, Django"
+              >
+            </div>
+
+            <div class="applicant-filters__options">
+              <div>
+                <label for="applicant-status">Status</label>
+                <select id="applicant-status" name="status">
+                  <option value="">Any status</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="minimum-score">Minimum score</label>
+                <input
+                  id="minimum-score"
+                  type="number"
+                  name="min_score"
+                  min="0"
+                  max="100"
+                  placeholder="Any"
+                >
+              </div>
+
+              <div>
+                <label for="applicant-sort">Sort by</label>
+                <select id="applicant-sort" name="sort">
+                  <option value="">Best match first</option>
+                  <option value="newest">Newest first</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <div id="results" class="applicant-results-container"></div>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <a class="brand brand--footer" href="index.html">
+          TalentAI ATS
+        </a>
+        <small>Intelligent hiring, thoughtfully human.</small>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages.js"></script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My postings</title>
+    <meta name="description" content="A streamlined applicant tracking system for smarter hiring.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <link rel="stylesheet" href="css/app.css">
+  </head>
+
+  <body data-page="job-manage">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-nav">
+      <div class="container site-nav__inner">
+        <nav aria-label="Primary navigation">
+          <a class="brand" href="index.html">
+            <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="brand__name">Talent<span>AI</span></span>
+            <span class="brand__product">ATS</span>
+          </a>
+
+          <!-- Filled by js/common.js depending on the logged-in user -->
+          <div class="site-nav__links"></div>
+        </nav>
+      </div>
+    </header>
+
+    <div id="main-content" class="container site-content">
+      <main class="job-manage-page">
+        <header class="job-manage-page__header">
+          <div>
+            <p class="page-eyebrow" id="company-eyebrow"></p>
+            <h1>My job postings</h1>
+            <p>Create, publish, and manage your active hiring roles.</p>
+          </div>
+
+          <a class="job-manage-page__create" href="job-form.html">
+            <span aria-hidden="true">+</span> New job
+          </a>
+        </header>
+
+        <article class="detail-card job-manage-table-card">
+          <header class="detail-card__header">
+            <div>
+              <p class="card-eyebrow">All roles</p>
+              <h2>Job postings</h2>
+            </div>
+            <span class="job-manage-table-card__count" id="job-count"></span>
+          </header>
+
+          <figure class="job-manage-table-wrapper">
+            <table class="job-manage-table">
+              <caption class="sr-only">Your job postings</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Applicants</th>
+                  <th scope="col">Posted</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="job-rows"></tbody>
+            </table>
+          </figure>
+        </article>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <a class="brand brand--footer" href="index.html">
+          TalentAI ATS
+        </a>
+        <small>Intelligent hiring, thoughtfully human.</small>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages.js"></script>
+  </body>
+</html>
